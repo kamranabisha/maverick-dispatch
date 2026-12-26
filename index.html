@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // Apply the saved theme before the page is drawn
+    try { if (localStorage.getItem('md-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maverick Dispatch | Reliable Freight Dispatching Solutions</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              tan: '#c9a684',
+              tanHover: '#b69370',
+              purple: '#282136',
+              dark: '#141414',
+              charcoal: '#222222',
+              offwhite: '#f6f4f1',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            pill: '0 10px 30px rgba(0, 0, 0, 0.09)',
+            soft: '0 20px 50px rgba(0, 0, 0, 0.07)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1f1f1f;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Starry Dark Purple-Charcoal Banner */
+    .starry-banner {
+      background-color: #282136;
+      background-image:
+        radial-gradient(2px 2px at 4% 18%, rgba(255,255,255,0.65) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 14% 62%, rgba(201,166,132,0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 26% 24%, rgba(255,255,255,0.45) 50%, transparent 100%),
+        radial-gradient(2px 2px at 38% 78%, rgba(255,255,255,0.5) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 51% 14%, rgba(255,255,255,0.6) 50%, transparent 100%),
+        radial-gradient(2px 2px at 64% 44%, rgba(201,166,132,0.55) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 78% 19%, rgba(255,255,255,0.5) 50%, transparent 100%),
+        radial-gradient(2px 2px at 88% 66%, rgba(255,255,255,0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 94% 30%, rgba(201,166,132,0.65) 50%, transparent 100%),
+        radial-gradient(1px 1px at 8% 88%, rgba(255,255,255,0.45) 50%, transparent 100%),
+        radial-gradient(1px 1px at 45% 52%, rgba(255,255,255,0.4) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 72% 86%, rgba(255,255,255,0.5) 50%, transparent 100%);
+    }
+
+    /* Textured Dark Charcoal for Vision & Mission */
+    .vision-bg {
+      background-color: #141414;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.03) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(201,166,132,0.06) 0%, transparent 40%);
+    }
+
+    /* View Transitions */
+    .app-view {
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .app-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Active nav link underline */
+    .nav-link.active {
+      color: #141414;
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 2px;
+      background-color: #c9a684;
+      border-radius: 999px;
+    }
+
+    /* Testimonial Slide animation */
+    .testimonial-slide {
+      display: none;
+      animation: fadeSlideIn 0.4s ease;
+    }
+    .testimonial-slide.active {
+      display: block;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* FAQ accordion */
+    .faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+    .faq-a > div { overflow: hidden; }
+    .faq-q[aria-expanded="true"] { background: #c9a684; color: #141414; }
+    .faq-sign::before { content: '+'; }
+    .faq-q[aria-expanded="true"] .faq-sign::before { content: '\2212'; }
+    .faq-item h3:has([aria-expanded="true"]) + .faq-a { grid-template-rows: 1fr; visibility: visible; }
+    @media (prefers-reduced-motion: reduce) { .faq-a { transition: none; } }
+
+    /* ===== Light / Dark theme ===== */
+    html[data-theme="dark"] body, html[data-theme="dark"] [class~="bg-white"], html[data-theme="dark"] [class~="bg-white/95"] { background-color:#121115; color:#ece9f0; }
+    html[data-theme="dark"] nav[class~="bg-white/95"] { background-color:rgba(32,28,41,.96); }
+    html[data-theme="dark"] [class~="bg-brand-offwhite"], html[data-theme="dark"] [class~="bg-neutral-100"] { background-color:#1b1724; }
+    html[data-theme="dark"] article[class~="bg-white"], html[data-theme="dark"] [class~="bg-brand-offwhite"] [class~="bg-white"], html[data-theme="dark"] #mobileMenu, html[data-theme="dark"] #searchModal [class~="bg-white"], html[data-theme="dark"] #expertModal [class~="bg-white"], html[data-theme="dark"] [class~="rounded-2xl"][class~="bg-white"] { background-color:#221d2d; }
+    html[data-theme="dark"] table[class~="bg-brand-offwhite"], html[data-theme="dark"] #expertModal a, html[data-theme="dark"] article table { background-color:#2b2538; }
+    html[data-theme="dark"] [class~="text-[#141414]"], html[data-theme="dark"] [class~="text-[#1f1f1f]"], html[data-theme="dark"] [class~="text-neutral-800"], html[data-theme="dark"] [class~="text-neutral-700"] { color:#f2eff6; }
+    html[data-theme="dark"] [class~="text-neutral-600"], html[data-theme="dark"] [class~="text-neutral-500"] { color:#bdb7c7; }
+    html[data-theme="dark"] [class~="text-brand-purple"], html[data-theme="dark"] [class~="text-[#8a6a49]"] { color:#e0c4a3; }
+    html[data-theme="dark"] [class~="border-black/5"], html[data-theme="dark"] [class~="border-black/10"], html[data-theme="dark"] [class~="border-neutral-100"], html[data-theme="dark"] [class~="border-neutral-200"], html[data-theme="dark"] [class~="border-neutral-300"], html[data-theme="dark"] [class~="border-[#e6e0d8]"], html[data-theme="dark"] [class~="divide-black/5"] > *, html[data-theme="dark"] [class~="divide-black/10"] > * { border-color:rgba(255,255,255,.13); }
+    html[data-theme="dark"] [class~="bg-black/5"], html[data-theme="dark"] [class~="bg-neutral-300"] { background-color:rgba(255,255,255,.14); }
+    html[data-theme="dark"] [class~="hover:bg-brand-offwhite"]:hover, html[data-theme="dark"] [class~="hover:bg-neutral-100"]:hover, html[data-theme="dark"] [class~="hover:bg-[#f6f4f1]"]:hover, html[data-theme="dark"] #expertModal a:hover { background-color:#342d44; }
+    html[data-theme="dark"] [class~="hover:text-[#141414]"]:hover, html[data-theme="dark"] .nav-link.active { color:#fff; }
+    html[data-theme="dark"] button[class~="bg-brand-purple"] { background-color:#453961; }
+    html[data-theme="dark"] [class~="group"]:hover [class~="group-hover:text-white"], html[data-theme="dark"] [class~="focus-visible:text-white"]:focus-visible { color:#fff; }
+    html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select { background-color:#17141f; color:#f2eff6; border-color:rgba(255,255,255,.2); }
+    html[data-theme="dark"] .t-dot.bg-brand-charcoal { background-color:#c9a684; }
+    html[data-theme="dark"] [class~="from-[#e7ddd2]"] { background-image:linear-gradient(to bottom right,#1b1724,#282136,#17141f); }
+    html[data-theme="dark"] header img { background:#fff; border-radius:.75rem; padding:2px 6px; }
+    html[data-theme="dark"] footer [class~="bg-white"] { background-color:#fff; }
+    html[data-theme="light"] #view-states .starry-banner, html[data-theme="light"] .faq-band { background:#f6f4f1; color:#141414; }
+    html[data-theme="light"] .faq-band h2, html[data-theme="light"] #view-states h1 { color:#282136; }
+    html[data-theme="light"] #view-states [class~="text-neutral-300"], html[data-theme="light"] .faq-band [class~="text-neutral-300"], html[data-theme="light"] .faq-band [class~="text-neutral-400"] { color:#525252; }
+    html[data-theme="light"] #view-states [class~="bg-white/5"], html[data-theme="light"] .faq-band [class~="bg-white/5"] { background-color:#fff; border-color:rgba(0,0,0,.08); }
+    html[data-theme="light"] .faq-band [class~="sm:divide-white/10"] > *, html[data-theme="light"] .faq-band [class~="divide-white/10"] > * { border-color:rgba(0,0,0,.1); }
+    .theme-anim, .theme-anim * { transition:background-color .35s ease, color .35s ease, border-color .35s ease !important; }
+    @media (max-width:420px) { header nav { padding-left:.5rem; padding-right:.5rem; } header nav img { height:2.75rem; } header nav > div:last-child { gap:.125rem; } header nav > div:last-child > button { padding-left:.625rem; padding-right:.625rem; } header nav > div:last-child > button[aria-label] { width:2rem; padding:0; } }
+    @media (prefers-reduced-motion: reduce) { .theme-anim, .theme-anim * { transition:none !important; } }
+
+
+    /* Pricing card image areas */
+    .card-media { background:#f6f4f1; border-color:#ddd4c9; color:#5c5248; }
+    html[data-theme="dark"] .card-media { background:#1b1724; border-color:#554a6e; color:#d6d1df; }
+
+    /* ===== Pricing cards: one set of colors per theme ===== */
+    html[data-theme="light"] #view-pricing > div:last-child { background:#e8e0d4 !important; }
+    html[data-theme="light"] #view-pricing > div:last-child > p { color:#444444 !important; }
+    html[data-theme="light"] #view-pricing article { background:#ffffff !important; border:1px solid #cdb393 !important; box-shadow:0 8px 24px rgba(60,45,30,.10) !important; }
+    html[data-theme="light"] #view-pricing article .card-media { background:#ffffff !important; border-color:#cdb393 !important; color:#444444 !important; }
+    html[data-theme="light"] #view-pricing article :is(h2, h3) { color:#222222 !important; }
+    html[data-theme="light"] #view-pricing article :is(p, dt) { color:#444444 !important; }
+    html[data-theme="light"] #view-pricing article dd { color:#7a5a38 !important; }
+    html[data-theme="light"] #view-pricing article dl > div { border-color:#cdb393 !important; }
+    html[data-theme="light"] #view-pricing article button { background:transparent; border-color:#c9a684 !important; color:#282136 !important; }
+    html[data-theme="light"] #view-pricing article:hover button, html[data-theme="light"] #view-pricing article button:focus-visible { background:#c9a684 !important; color:#141414 !important; }
+    html[data-theme="light"] #view-pricing article:is(:hover, :focus-within) { border-color:#c9a684 !important; }
+
+    html[data-theme="dark"] #view-pricing > div:last-child { background:#08080a !important; }
+    html[data-theme="dark"] #view-pricing > div:last-child > p { color:#c9c9ce !important; }
+    html[data-theme="dark"] #view-pricing article { background:#2a2435 !important; border:1px solid #8c7354 !important; box-shadow:0 12px 30px rgba(0,0,0,.6) !important; }
+    html[data-theme="dark"] #view-pricing article .card-media { background:#2a2435 !important; border-color:#8c7354 !important; color:#c9c9ce !important; }
+    html[data-theme="dark"] #view-pricing article :is(h2, h3) { color:#ffffff !important; }
+    html[data-theme="dark"] #view-pricing article :is(p, dt) { color:#c9c9ce !important; }
+    html[data-theme="dark"] #view-pricing article dd { color:#d9b893 !important; }
+    html[data-theme="dark"] #view-pricing article dl > div { border-color:#8c7354 !important; }
+    html[data-theme="dark"] #view-pricing article button { background:transparent; border-color:#c9a684 !important; color:#e4c7a6 !important; }
+    html[data-theme="dark"] #view-pricing article:hover button, html[data-theme="dark"] #view-pricing article button:focus-visible { background:#c9a684 !important; color:#141414 !important; }
+    html[data-theme="dark"] #view-pricing article:is(:hover, :focus-within) { border-color:#c9a684 !important; }
+    
+/* ===== PREMIUM SERVICES & PRICING CARD HOVER ===== */
+
+/* Services Cards */
+#view-services article,
+#view-services .service-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+#view-services article:hover,
+#view-services .service-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.16);
+  border-color: #c9a684;
+}
+
+/* Pricing Cards */
+#view-pricing article {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+#view-pricing article:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.22) !important;
+  border-color: #c9a684 !important;
+}
+
+/* Pricing Card Images */
+#view-pricing article .card-media img {
+  transition: transform 0.5s ease;
+}
+
+#view-pricing article:hover .card-media img {
+  transform: scale(1.07);
+}
+
+/* Card Buttons */
+#view-services article button,
+#view-pricing article button {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+#view-services article button:hover,
+#view-pricing article button:hover {
+  transform: translateY(-2px);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #view-services article,
+  #view-services .service-card,
+  #view-pricing article,
+  #view-pricing article .card-media img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+  </style>
+</head>
+<body class="bg-white text-[#1f1f1f] antialiased">
+
+  <!-- ==================== FLOATING PILL NAVBAR ==================== -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 flex justify-center">
+    <nav
+      class="w-full max-w-[1080px] xl:max-w-[1180px] bg-white/95 backdrop-blur-md border border-black/5 rounded-full shadow-pill px-3 sm:px-5 py-2 flex items-center justify-between gap-2"
+      aria-label="Primary Navigation"
+    >
+      <!-- Left: Maverick Dispatch Logo -->
+      <button
+        type="button"
+        onclick="switchView('home')"
+        class="flex items-center gap-2.5 shrink-0 focus:outline-none group pl-1"
+        aria-label="Maverick Dispatch Home"
+      >
+        <img
+  src="bria-rmbg3-cutout.png"
+  alt="Maverick Dispatch logo"
+  class="h-14 sm:h-16 w-auto object-contain group-hover:scale-105 transition"
+/>
+      </button>
+
+      <!-- Center: Nav Links (Desktop) -->
+      <div class="hidden lg:flex items-center gap-4 xl:gap-5 whitespace-nowrap text-sm font-medium text-neutral-600">
+        <button type="button" onclick="switchView('home')" class="nav-link active hover:text-[#141414] transition" data-view="home">Home</button>
+        <button type="button" onclick="switchView('services')" class="nav-link hover:text-[#141414] transition" data-view="services">Services</button>
+        <button type="button" onclick="switchView('pricing')" class="nav-link hover:text-[#141414] transition" data-view="pricing">Pricing</button>
+        <button type="button" onclick="switchView('states')" class="nav-link hover:text-[#141414] transition" data-view="states">Coverage Areas</button>
+        <button type="button" onclick="switchView('about')" class="nav-link hover:text-[#141414] transition" data-view="about">About Us</button>
+        <button type="button" onclick="switchView('contact')" class="nav-link hover:text-[#141414] transition" data-view="contact">Get a Load</button>
+      </div>
+
+      <!-- Right: Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Theme toggle: moon switches to dark, sun switches to light -->
+        <button type="button" id="themeToggle" onclick="toggleTheme()" class="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-neutral-700 hover:bg-[#f6f4f1] transition" aria-label="Switch to dark mode">
+          <span id="themeIcon" class="text-base leading-none" aria-hidden="true">🌙</span>
+        </button>
+
+        <!-- Search Icon -->
+        <button
+          type="button"
+          onclick="openSearchModal()"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-neutral-700 hover:bg-[#f6f4f1] transition"
+          aria-label="Search site"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Get a Load CTA -->
+        <button id="navCtaBtn"
+          type="button"
+          onclick="switchView('contact')"
+          class="inline-flex items-center justify-center px-4 sm:px-5 py-2 rounded-full bg-brand-tan hover:bg-brand-tanHover text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+        >Get a Load</button>
+
+        <button
+          type="button"
+          id="navRevenueBtn"
+          onclick="switchView('revenue')"
+          class="hidden xl:inline-flex whitespace-nowrap items-center justify-center px-5 py-2 rounded-full border border-brand-tan text-brand-purple hover:bg-brand-offwhite text-sm font-semibold transition"
+        >
+          Equipment Revenue
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-neutral-800 hover:bg-[#f6f4f1] transition"
+          aria-label="Toggle Menu"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <div
+    id="mobileMenu"
+    class="hidden fixed top-20 left-4 right-4 z-40 bg-white rounded-3xl shadow-soft border border-black/5 p-5 lg:hidden"
+  >
+    <div class="flex flex-col gap-3 text-sm font-medium text-neutral-800">
+      <button type="button" onclick="switchView('home'); toggleMobileMenu();" class="text-left px-3 py-2.5 rounded-xl hover:bg-brand-offwhite">Home</button>
+      <button type="button" onclick="switchView('services'); toggleMobileMenu();" class="text-left px-3 py-2.5 rounded-xl hover:bg-brand-offwhite">Services</button>
+      <button type="button" onclick="switchView('pricing'); toggleMobileMenu();" class="text-left px-3 py-2.5 rounded-xl hover:bg-brand-offwhite">Pricing</button>
+      <button type="button" onclick="switchView('states'); toggleMobileMenu();" class="text-left px-3 py-2.5 rounded-xl hover:bg-brand-offwhite">Coverage Areas</button>
+      <button type="button" onclick="switchView('about'); toggleMobileMenu();" class="text-left px-3 py-2.5 rounded-xl hover:bg-brand-offwhite">About Us</button>
+      <button type="button" onclick="switchView('contact'); toggleMobileMenu();" class="text-left px-3 py-2.5 rounded-xl hover:bg-brand-offwhite">Get a Load</button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="pt-20">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="app-view active">
+      <div class="bg-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-8 lg:pt-14 lg:pb-10">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div class="flex flex-col justify-center">
+              <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.08] tracking-tight text-[#6f9aa5]">
+  <span class="block">Maverick</span>
+  <span class="block">Dispatch</span>
+</h1>
+              <p class="mt-6 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-md">
+                Reliable Dispatching Solutions for Carriers &amp; Owner-Operators Across the USA
+              </p>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onclick="switchView('contact')"
+                  class="px-6 py-3 rounded-xl bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition"
+                >
+                  Start Trucking Dispatch
+                </button>
+                <button
+                  type="button"
+                  onclick="switchView('services')"
+                  class="px-6 py-3 rounded-xl border border-neutral-300 text-neutral-800 hover:bg-brand-offwhite font-semibold text-sm transition"
+                >
+                  Explore Services
+                </button>
+                <button
+                  type="button"
+                  onclick="switchView('revenue')"
+                  class="xl:hidden px-6 py-3 rounded-xl border border-brand-tan text-brand-purple hover:bg-brand-offwhite font-semibold text-sm transition"
+                >
+                  Equipment Revenue
+                </button>
+              </div>
+            </div>
+
+            <div class="w-full">
+              <div class="relative rounded-2xl overflow-hidden shadow-soft bg-neutral-100 aspect-[16/10]">
+                <img
+                  src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=85"
+                  alt="Semi-truck driving on a highway"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/1200x750/282136/ffffff?text=Maverick+Dispatch+Truck'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative -mb-px leading-none overflow-hidden">
+          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16 md:h-20" preserveAspectRatio="none">
+            <path d="M0,38 C95,88 185,112 300,82 C410,52 470,18 590,30 C710,42 760,96 900,92 C1035,88 1085,38 1210,42 C1310,46 1370,78 1440,62 L1440,120 L0,120 Z" fill="#282136"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="starry-banner text-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5">
+              <h2 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
+                Hello<br />Truckers
+              </h2>
+              <p class="mt-6 text-neutral-300 text-sm sm:text-base leading-relaxed">
+                Maverick Dispatch is your trusted partner in professional freight dispatching and logistics management. We provide reliable, efficient, and hassle-free dispatch solutions designed to keep your trucks moving, streamline your operations, and maximize your profitability. Whether you're an independent owner-operator or managing a growing fleet, our dedicated team is committed to delivering personalized support and dependable service every step of the way, 24/7.
+              </p>
+              <button
+                type="button"
+                onclick="switchView('contact')"
+                class="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm transition"
+              >
+                Join us Today <span aria-hidden="true">&gt;</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[16/10] bg-black/30">
+                <img
+                  src="hello truckers.jpg"
+                  alt="Aerial night shot of logistics warehouse and semi-trucks"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/1200x750/1b1625/c9a684?text=Logistics+Warehouse+Aerial'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vision-bg relative text-white overflow-hidden" style="background:#0b0b0b">
+        <!-- Blurred trucking background with black overlay -->
+        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=70" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover scale-110 blur-[3px] grayscale brightness-[.45] pointer-events-none" onerror="this.remove()" />
+        <div class="absolute inset-0 bg-black/65 pointer-events-none" aria-hidden="true"></div>
+        <svg
+          class="hidden sm:block absolute right-0 top-0 h-full w-64 md:w-80 pointer-events-none opacity-85"
+          viewBox="0 0 320 600"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          <path d="M180,-20 C80,140 280,260 150,420 C60,520 140,610 190,640" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M235,-20 C135,150 325,270 205,430 C120,530 195,610 245,640" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+          <path d="M280,-20 C190,160 355,280 250,440 C175,540 235,610 285,640" stroke="#c9a684" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
+          <h2 class="text-center text-3xl sm:text-5xl font-bold tracking-tight mb-14 lg:mb-16">
+            Vision and Mission
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-4 text-white">Our Vision</h3>
+              <p class="text-white text-sm sm:text-base leading-relaxed">
+                To become a trusted leader in the freight dispatching industry by empowering owner-operators and carriers with reliable dispatch support, efficient load management, and strategic logistics solutions. We aim to build long-term partnerships, simplify dispatch operations, and help every driver achieve sustainable growth and success in the trucking industry.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-4 text-white">Our Mission</h3>
+              <p class="text-white text-sm sm:text-base leading-relaxed">
+                Our mission is to simplify freight dispatching through reliable, transparent, and driver-focused services. We are committed to finding quality loads, negotiating competitive rates, managing dispatch operations, and providing consistent support to keep trucks moving and maximize profitability. At Maverick Dispatch, we focus on making every mile more productive and every partnership more valuable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white py-10 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-3 rounded-xl overflow-hidden shadow-sm h-64 sm:h-80 lg:h-[360px]">
+              <img
+                src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=80"
+                alt="Automated warehouse robotics"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.src='https://placehold.co/600x800/f6f4f1/141414?text=Warehouse+Automation'"
+              />
+            </div>
+
+            <div class="lg:col-span-3 flex flex-col gap-4">
+              <div class="rounded-xl overflow-hidden shadow-sm h-40 lg:h-[172px]">
+                <img
+                  src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80"
+                  alt="Container cargo ship and port"
+                  class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                  onerror="this.src='https://placehold.co/600x400/222222/c9a684?text=Port+Logistics'"
+                />
+              </div>
+              <div class="rounded-xl overflow-hidden shadow-sm h-40 lg:h-[172px]">
+                <img
+                  src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80"
+                  alt="Night freight terminal aerial"
+                  class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                  onerror="this.src='https://placehold.co/600x400/282136/ffffff?text=Freight+Terminal'"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 rounded-xl overflow-hidden shadow-sm h-64 sm:h-80 lg:h-[360px]">
+              <img
+                src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80"
+                alt="Truck driver in cab"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.src='https://placehold.co/600x800/c9a684/ffffff?text=Driver+Support'"
+              />
+            </div>
+
+            <div class="lg:col-span-3 rounded-xl overflow-hidden shadow-sm h-64 sm:h-80 lg:h-[360px]">
+              <img
+                src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80"
+                alt="Loading dock semi-trailer"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.src='https://placehold.co/600x800/141414/ffffff?text=Loading+Dock'"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#141414] tracking-tight">
+              Efficiency for a Better Tomorrow
+            </h2>
+            <p class="mt-3 text-neutral-600 text-sm sm:text-base leading-relaxed">
+              Join us in our mission to revolutionize freight dispatching and drive smarter trucking operations. At Maverick Dispatch, we deliver excellence through efficient, tech-driven dispatch solutions that keep your trucks moving and your business growing.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="switchView('contact')"
+            class="px-7 py-3.5 rounded-lg bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm shrink-0 transition"
+          >
+            Be Part of the Revolution
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES VIEW -->
+    <section id="view-services" class="app-view">
+      <div class="relative h-56 sm:h-64 flex items-center justify-center bg-brand-dark overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+          alt="Services header"
+          class="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
+        <h1 class="relative z-10 text-4xl sm:text-5xl font-bold text-white tracking-tight">
+          Our Services
+        </h1>
+      </div>
+
+      <div class="bg-white py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="flex flex-wrap justify-center gap-7">
+            <article class="flex flex-col w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.167rem)] bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden transition duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-brand-tan [@media(hover:hover)]:hover:shadow-soft motion-reduce:transform-none">
+              <div class="h-52 overflow-hidden bg-neutral-100">
+                <img
+                  src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=900&q=80"
+                  alt="24/7 Dispatching"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/800x500/222222/ffffff?text=24%2F7+Dispatching'"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-[#141414] mb-2">24/7 Dispatching</h3>
+                <p class="text-sm text-neutral-600 leading-relaxed">
+                  Our team works around the clock to find high-paying loads and handle all communication with brokers and shippers.
+                </p>
+              </div>
+            </article>
+
+            <article class="flex flex-col w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.167rem)] bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden transition duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-brand-tan [@media(hover:hover)]:hover:shadow-soft motion-reduce:transform-none">
+              <div class="h-52 overflow-hidden bg-neutral-100">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/282136/ffffff?text=Maverick+Dispatch'" />
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-[#141414] mb-2">Load Planning &amp; Booking</h3>
+                <p class="text-sm text-neutral-600 leading-relaxed">We find and book reliable loads that match your equipment, preferred routes, and business goals.</p>
+              </div>
+            </article>
+
+            <article class="flex flex-col w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.167rem)] bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden transition duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-brand-tan [@media(hover:hover)]:hover:shadow-soft motion-reduce:transform-none">
+              <div class="h-52 overflow-hidden bg-neutral-100">
+                <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=85" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/282136/ffffff?text=Maverick+Dispatch'" />
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-[#141414] mb-2">Route Planning</h3>
+                <p class="text-sm text-neutral-600 leading-relaxed">We help plan efficient routes to reduce unnecessary miles, minimize deadhead, and keep your truck moving.</p>
+              </div>
+            </article>
+
+            <article class="flex flex-col w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.167rem)] bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden transition duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-brand-tan [@media(hover:hover)]:hover:shadow-soft motion-reduce:transform-none">
+              <div class="h-52 overflow-hidden bg-neutral-100">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/282136/ffffff?text=Maverick+Dispatch'" />
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-[#141414] mb-2">Load Tracking &amp; Updates</h3>
+                <p class="text-sm text-neutral-600 leading-relaxed">We monitor your loads and provide updates on pickup, delivery, and any changes during transportation.</p>
+              </div>
+            </article>
+
+            <article class="flex flex-col w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.167rem)] bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden transition duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-brand-tan [@media(hover:hover)]:hover:shadow-soft motion-reduce:transform-none">
+              <div class="h-52 overflow-hidden bg-neutral-100">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/282136/ffffff?text=Maverick+Dispatch'" />
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-[#141414] mb-2">Dedicated Dispatcher Support</h3>
+                <p class="text-sm text-neutral-600 leading-relaxed">Get consistent support from our dispatch team, with assistance tailored to your equipment and preferred operating areas.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+          <div>
+            <h2 class="font-heading font-bold tracking-tight text-3xl sm:text-4xl text-[#141414]">Our Goal: Build Long-Term Partnerships</h2>
+            <h3 class="mt-5 text-lg font-semibold text-[#8a6a49]">Your Truck. Your Schedule. Our Dispatch Support.</h3>
+            <p class="mt-4 text-neutral-600 leading-relaxed">At Maverick Dispatch, we believe successful dispatching is about more than booking loads. It’s about understanding your business, finding consistent freight opportunities, and building routes that make sense for your operation.</p>
+          </div>
+          <div class="bg-brand-offwhite rounded-2xl p-6 sm:p-8">
+            <p class="font-heading font-bold text-[#141414]">We aim to provide:</p>
+            <ul class="mt-3 divide-y divide-black/10 text-sm sm:text-base text-neutral-700">
+              <li class="py-3.5">Consistent freight opportunities.</li>
+              <li class="py-3.5">Dedicated local, regional, and OTR routes.</li>
+              <li class="py-3.5">Backhaul and partial-load opportunities where suitable.</li>
+              <li class="py-3.5">Professional broker communication and rate negotiation.</li>
+              <li class="py-3.5">Load coordination and ongoing dispatch support.</li>
+              <li class="py-3.5">Flexible operations based on your preferred schedule.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white pb-16 sm:pb-20 px-5 sm:px-8">
+        <div class="starry-banner max-w-6xl mx-auto rounded-2xl shadow-soft px-6 sm:px-12 py-12 sm:py-14 text-center text-white">
+          <h2 class="font-heading font-bold tracking-tight text-3xl sm:text-4xl">Ready to Get Your Truck Moving?</h2>
+          <p class="mt-5 max-w-2xl mx-auto text-neutral-300 leading-relaxed">Send us your equipment type, trailer size, MC authority age, preferred operating area, and availability. Our team will review your details and discuss the available freight opportunities that match your operation.</p>
+          <p class="mt-4 max-w-2xl mx-auto text-neutral-300 leading-relaxed">Let’s build a long-term partnership and keep your business moving with Maverick Dispatch.</p>
+          <button type="button" onclick="switchView('contact')" class="mt-8 px-7 py-3 rounded-xl bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition">Get a Load</button>
+        </div>
+      </div>
+
+      <div class="relative bg-gradient-to-br from-[#e7ddd2] via-[#dfd2c5] to-[#cbb59f] py-20 sm:py-24 overflow-hidden">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 relative flex items-center justify-center">
+          <button
+            type="button"
+            onclick="prevTestimonial()"
+            class="hidden sm:flex w-11 h-11 rounded-full bg-brand-charcoal hover:bg-black text-white items-center justify-center shadow-md absolute left-2 md:left-0 z-10 transition"
+            aria-label="Previous testimonial"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="w-full max-w-xl bg-white rounded-2xl shadow-soft px-7 sm:px-12 py-12 text-center relative">
+            <div class="w-12 h-12 rounded-xl bg-brand-tan text-white flex items-center justify-center mx-auto -mt-[4.25rem] mb-6 shadow-md text-2xl font-serif">
+              &ldquo;
+            </div>
+
+            <div class="testimonial-slide active" data-slide="0">
+              <h3 class="font-heading font-bold text-lg text-[#141414] mb-4">At Maverick Dispatch,</h3>
+              <p class="text-neutral-600 text-sm sm:text-base leading-relaxed italic">
+                &ldquo;our services are built on precision, reliability, and a commitment to maximizing your operational efficiency because your success is our priority&rdquo;
+              </p>
+            </div>
+
+            <div class="testimonial-slide" data-slide="1">
+              <h3 class="font-heading font-bold text-lg text-[#141414] mb-4">At Maverick Dispatch,</h3>
+              <p class="text-neutral-600 text-sm sm:text-base leading-relaxed italic">
+                &ldquo;we don't just find you loads we build strong, consistent lanes, negotiate the best rates, and provide full back-office support so you can stay focused on the road. Our mission is to boost your earnings, simplify your workflow, and support you like a true partner every mile of the way&rdquo;
+              </p>
+            </div>
+
+            <div class="flex items-center justify-center gap-2.5 mt-8">
+              <button type="button" onclick="goToTestimonial(0)" class="t-dot w-2.5 h-2.5 rounded-full bg-brand-charcoal transition" aria-label="Slide 1"></button>
+              <button type="button" onclick="goToTestimonial(1)" class="t-dot w-2.5 h-2.5 rounded-full bg-neutral-300 transition" aria-label="Slide 2"></button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextTestimonial()"
+            class="hidden sm:flex w-11 h-11 rounded-full bg-brand-charcoal hover:bg-black text-white items-center justify-center shadow-md absolute right-2 md:right-0 z-10 transition"
+            aria-label="Next testimonial"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex sm:hidden justify-center gap-4 mt-6">
+          <button type="button" onclick="prevTestimonial()" class="w-10 h-10 rounded-full bg-brand-charcoal text-white flex items-center justify-center shadow">
+            &lt;
+          </button>
+          <button type="button" onclick="nextTestimonial()" class="w-10 h-10 rounded-full bg-brand-charcoal text-white flex items-center justify-center shadow">
+            &gt;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPMENT REVENUE VIEW -->
+    <section id="view-revenue" class="app-view">
+      <div class="starry-banner text-white text-center px-5 sm:px-8 py-14 sm:py-20">
+        <h1 class="max-w-3xl mx-auto text-3xl sm:text-5xl font-bold tracking-tight leading-tight">Estimated Weekly Gross Revenue by Equipment</h1>
+        <p class="mt-5 text-lg font-semibold text-brand-tan">What Your Truck Could Gross With Consistent Freight</p>
+        <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-neutral-300 leading-relaxed">Our dispatching strategy focuses on offering local, regional, and OTR loads with backhauls. These opportunities are designed to help maximize weekly gross revenue while keeping mileage and operating costs efficient.</p>
+      </div>
+
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-white rounded-2xl shadow-soft border border-black/5 px-5 sm:px-10 py-6 sm:py-8">
+            <div class="flex justify-between gap-4 border-b-2 border-brand-purple pb-3 text-xs sm:text-sm font-semibold text-brand-purple"><span>Equipment</span><span class="text-right">Estimated Weekly Gross</span></div>
+            <ul class="divide-y divide-black/10">
+            <li class="grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_11rem] items-center gap-x-5 gap-y-2.5 py-4">
+              <span class="font-heading font-semibold">Reefer</span>
+              <span class="order-3 sm:order-none col-span-2 sm:col-span-1 relative h-2.5 rounded-full bg-black/5" aria-hidden="true"><span class="absolute inset-y-0 rounded-full bg-brand-tan" style="left:66.67%;width:26.67%"></span></span>
+              <span class="text-right font-heading font-bold text-[#141414] tabular-nums">$10,000–$14,000</span>
+            </li>
+            <li class="grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_11rem] items-center gap-x-5 gap-y-2.5 py-4">
+              <span class="font-heading font-semibold">Dry Van</span>
+              <span class="order-3 sm:order-none col-span-2 sm:col-span-1 relative h-2.5 rounded-full bg-black/5" aria-hidden="true"><span class="absolute inset-y-0 rounded-full bg-brand-tan" style="left:60.00%;width:26.67%"></span></span>
+              <span class="text-right font-heading font-bold text-[#141414] tabular-nums">$9,000–$13,000</span>
+            </li>
+            <li class="grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_11rem] items-center gap-x-5 gap-y-2.5 py-4">
+              <span class="font-heading font-semibold">Power Only</span>
+              <span class="order-3 sm:order-none col-span-2 sm:col-span-1 relative h-2.5 rounded-full bg-black/5" aria-hidden="true"><span class="absolute inset-y-0 rounded-full bg-brand-tan" style="left:63.33%;width:20.00%"></span></span>
+              <span class="text-right font-heading font-bold text-[#141414] tabular-nums">$9,500–$12,500</span>
+            </li>
+            <li class="grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_11rem] items-center gap-x-5 gap-y-2.5 py-4">
+              <span class="font-heading font-semibold">Box Truck</span>
+              <span class="order-3 sm:order-none col-span-2 sm:col-span-1 relative h-2.5 rounded-full bg-black/5" aria-hidden="true"><span class="absolute inset-y-0 rounded-full bg-brand-tan" style="left:40.00%;width:6.67%"></span></span>
+              <span class="text-right font-heading font-bold text-[#141414] tabular-nums">$6,000–$7,000</span>
+            </li>
+            <li class="grid grid-cols-[1fr_auto] sm:grid-cols-[8rem_1fr_11rem] items-center gap-x-5 gap-y-2.5 py-4">
+              <span class="font-heading font-semibold">Hotshot</span>
+              <span class="order-3 sm:order-none col-span-2 sm:col-span-1 relative h-2.5 rounded-full bg-black/5" aria-hidden="true"><span class="absolute inset-y-0 rounded-full bg-brand-tan" style="left:46.67%;width:6.67%"></span></span>
+              <span class="text-right font-heading font-bold text-[#141414] tabular-nums">$7,000–$8,000</span>
+            </li>
+          </ul>
+          </div>
+          <p class="mt-6 rounded-xl border border-brand-tan bg-white px-5 py-4 text-sm text-neutral-700 leading-relaxed">These figures are estimated gross revenue targets, not guaranteed earnings. Actual results depend on equipment, market conditions, freight availability, operating days, rates, and carrier preferences.</p>
+          <div class="mt-8 text-center">
+            <button type="button" onclick="switchView('home')" class="px-7 py-3 rounded-xl bg-brand-purple hover:bg-brand-dark text-white font-semibold text-sm shadow-sm transition">Back to Home</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING VIEW -->
+    <section id="view-pricing" class="app-view">
+      <div class="starry-banner text-white text-center px-5 sm:px-8 py-14 sm:py-20">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Pricing</h1>
+        <p class="mt-4 text-base sm:text-lg font-semibold text-brand-tan">Estimated Weekly Gross Revenue by equipment</p>
+      </div>
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <article class="group flex flex-col bg-white rounded-2xl border border-neutral-200 p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-tan hover:shadow-soft focus-within:border-brand-tan motion-reduce:transform-none">
+            <div class="card-media relative shrink-0 w-full mb-5 aspect-[4/3] overflow-hidden rounded-xl border">
+              <span class="absolute inset-0 flex items-center justify-center text-center px-4 text-sm font-medium" aria-hidden="true">Box Truck photo coming soon</span>
+              <img src="images/box-truck.webp" alt="Commercial box truck with an enclosed cargo body" width="800" height="600" loading="lazy" decoding="async" class="absolute inset-0 z-10 w-full h-full object-cover transition duration-500 [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transform-none" onerror="this.remove()" />
+            </div>
+            <h2 class="text-xl font-bold text-brand-purple">Box Truck</h2>
+            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">Box truck owners need reliable freight opportunities and smart route planning to maintain consistent weekly revenue. We work with 16-foot, 20-foot, and 26-foot box trucks, depending on their specifications and capacity.</p>
+            <div class="mt-auto pt-6">
+              <h3 class="text-sm font-bold text-[#141414]">Estimated Weekly Gross Revenue</h3>
+              <dl class="mt-2 divide-y divide-black/5 text-sm">
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Local</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$4,500+</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Regional</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$5,500–$6,500</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">OTR</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$7,500+</dd></div>
+              </dl>
+            </div>
+            <button type="button" onclick="switchView('pricing-box-truck')" aria-label="Learn more about Box Truck" class="mt-6 w-full py-3 rounded-xl border border-brand-tan text-brand-purple font-semibold text-sm transition duration-300 group-hover:bg-brand-tan group-hover:text-white hover:!bg-brand-purple hover:!border-brand-purple focus-visible:bg-brand-purple focus-visible:text-white">Learn More</button>
+          </article>
+          <article class="group flex flex-col bg-white rounded-2xl border border-neutral-200 p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-tan hover:shadow-soft focus-within:border-brand-tan motion-reduce:transform-none">
+            <div class="card-media relative shrink-0 w-full mb-5 aspect-[4/3] overflow-hidden rounded-xl border">
+              <span class="absolute inset-0 flex items-center justify-center text-center px-4 text-sm font-medium" aria-hidden="true">Dry Van photo coming soon</span>
+              <img src="images/dry-van.webp" alt="Semi-truck pulling an enclosed dry van trailer" width="800" height="600" loading="lazy" decoding="async" class="absolute inset-0 z-10 w-full h-full object-cover transition duration-500 [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transform-none" onerror="this.remove()" />
+            </div>
+            <h2 class="text-xl font-bold text-brand-purple">Dry Van</h2>
+            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">Dry van carriers need a steady flow of general freight and efficient route planning. Our dispatchers search for suitable loads based on your preferred lanes, availability, and home-time requirements.</p>
+            <div class="mt-auto pt-6">
+              <h3 class="text-sm font-bold text-[#141414]">Estimated Weekly Gross Revenue</h3>
+              <dl class="mt-2 divide-y divide-black/5 text-sm">
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Local</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$6,500</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Regional</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$9,500</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">OTR</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$13,500+</dd></div>
+              </dl>
+            </div>
+            <button type="button" onclick="switchView('pricing-dry-van')" aria-label="Learn more about Dry Van" class="mt-6 w-full py-3 rounded-xl border border-brand-tan text-brand-purple font-semibold text-sm transition duration-300 group-hover:bg-brand-tan group-hover:text-white hover:!bg-brand-purple hover:!border-brand-purple focus-visible:bg-brand-purple focus-visible:text-white">Learn More</button>
+          </article>
+          <article class="group flex flex-col bg-white rounded-2xl border border-neutral-200 p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-tan hover:shadow-soft focus-within:border-brand-tan motion-reduce:transform-none">
+            <div class="card-media relative shrink-0 w-full mb-5 aspect-[4/3] overflow-hidden rounded-xl border">
+              <span class="absolute inset-0 flex items-center justify-center text-center px-4 text-sm font-medium" aria-hidden="true">Reefer photo coming soon</span>
+              <img src="images/reefer.webp" alt="Semi-truck pulling a refrigerated trailer" width="800" height="600" loading="lazy" decoding="async" class="absolute inset-0 z-10 w-full h-full object-cover transition duration-500 [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transform-none" onerror="this.remove()" />
+            </div>
+            <h2 class="text-xl font-bold text-brand-purple">Reefer</h2>
+            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">Reefer operations require careful planning, temperature coordination, and attention to pickup and delivery schedules.</p>
+            <div class="mt-auto pt-6">
+              <h3 class="text-sm font-bold text-[#141414]">Estimated Weekly Gross Revenue</h3>
+              <dl class="mt-2 divide-y divide-black/5 text-sm">
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Local</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$7,500</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Regional</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$10,500</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">OTR</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$14,500+</dd></div>
+              </dl>
+            </div>
+            <button type="button" onclick="switchView('pricing-reefer')" aria-label="Learn more about Reefer" class="mt-6 w-full py-3 rounded-xl border border-brand-tan text-brand-purple font-semibold text-sm transition duration-300 group-hover:bg-brand-tan group-hover:text-white hover:!bg-brand-purple hover:!border-brand-purple focus-visible:bg-brand-purple focus-visible:text-white">Learn More</button>
+          </article>
+          <article class="group flex flex-col bg-white rounded-2xl border border-neutral-200 p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-tan hover:shadow-soft focus-within:border-brand-tan motion-reduce:transform-none">
+            <div class="card-media relative shrink-0 w-full mb-5 aspect-[4/3] overflow-hidden rounded-xl border">
+              <span class="absolute inset-0 flex items-center justify-center text-center px-4 text-sm font-medium" aria-hidden="true">Open Deck photo coming soon</span>
+              <img src="images/open-deck.webp" alt="Semi-truck carrying freight on a flatbed or step-deck trailer" width="800" height="600" loading="lazy" decoding="async" class="absolute inset-0 z-10 w-full h-full object-cover transition duration-500 [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transform-none" onerror="this.remove()" />
+            </div>
+            <h2 class="text-xl font-bold text-brand-purple">Open Deck</h2>
+            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">Open deck operations require attention to freight dimensions, weight, securement requirements, and specialized equipment.</p>
+            <div class="mt-auto pt-6">
+              <h3 class="text-sm font-bold text-[#141414]">Estimated Weekly Gross Revenue</h3>
+              <p class="mt-2 py-2 text-sm text-neutral-600">No estimate listed for this equipment.</p>
+            </div>
+            <button type="button" onclick="switchView('pricing-open-deck')" aria-label="Learn more about Open Deck" class="mt-6 w-full py-3 rounded-xl border border-brand-tan text-brand-purple font-semibold text-sm transition duration-300 group-hover:bg-brand-tan group-hover:text-white hover:!bg-brand-purple hover:!border-brand-purple focus-visible:bg-brand-purple focus-visible:text-white">Learn More</button>
+          </article>
+          <article class="group flex flex-col bg-white rounded-2xl border border-neutral-200 p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-tan hover:shadow-soft focus-within:border-brand-tan motion-reduce:transform-none">
+            <div class="card-media relative shrink-0 w-full mb-5 aspect-[4/3] overflow-hidden rounded-xl border">
+              <span class="absolute inset-0 flex items-center justify-center text-center px-4 text-sm font-medium" aria-hidden="true">Power Only photo coming soon</span>
+              <img src="images/power-only.webp" alt="Semi-truck tractor hauling a separate trailer" width="800" height="600" loading="lazy" decoding="async" class="absolute inset-0 z-10 w-full h-full object-cover transition duration-500 [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transform-none" onerror="this.remove()" />
+            </div>
+            <h2 class="text-xl font-bold text-brand-purple">Power Only</h2>
+            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">Power-only carriers require freight opportunities that match their tractor specifications and trailer requirements.</p>
+            <div class="mt-auto pt-6">
+              <h3 class="text-sm font-bold text-[#141414]">Estimated Weekly Gross Revenue</h3>
+              <dl class="mt-2 divide-y divide-black/5 text-sm">
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Regional</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$9,500</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">OTR</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$13,500</dd></div>
+              </dl>
+            </div>
+            <button type="button" onclick="switchView('pricing-power-only')" aria-label="Learn more about Power Only" class="mt-6 w-full py-3 rounded-xl border border-brand-tan text-brand-purple font-semibold text-sm transition duration-300 group-hover:bg-brand-tan group-hover:text-white hover:!bg-brand-purple hover:!border-brand-purple focus-visible:bg-brand-purple focus-visible:text-white">Learn More</button>
+          </article>
+          <article class="group flex flex-col bg-white rounded-2xl border border-neutral-200 p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-tan hover:shadow-soft focus-within:border-brand-tan motion-reduce:transform-none">
+            <div class="card-media relative shrink-0 w-full mb-5 aspect-[4/3] overflow-hidden rounded-xl border">
+              <span class="absolute inset-0 flex items-center justify-center text-center px-4 text-sm font-medium" aria-hidden="true">Hotshot photo coming soon</span>
+              <img src="images/hotshot.webp" alt="Heavy-duty pickup truck pulling a flatbed gooseneck trailer" width="800" height="600" loading="lazy" decoding="async" class="absolute inset-0 z-10 w-full h-full object-cover transition duration-500 [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transform-none" onerror="this.remove()" />
+            </div>
+            <h2 class="text-xl font-bold text-brand-purple">Hotshot</h2>
+            <p class="mt-3 text-sm text-neutral-600 leading-relaxed">Hotshot carriers need flexible freight opportunities and efficient route planning to make every mile count.</p>
+            <div class="mt-auto pt-6">
+              <h3 class="text-sm font-bold text-[#141414]">Estimated Weekly Gross Revenue</h3>
+              <dl class="mt-2 divide-y divide-black/5 text-sm">
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Local</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$5,500</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">Regional</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$6,500</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-neutral-600">OTR</dt><dd class="font-heading font-bold text-[#141414] tabular-nums">$8,500</dd></div>
+              </dl>
+            </div>
+            <button type="button" onclick="switchView('pricing-hotshot')" aria-label="Learn more about Hotshot" class="mt-6 w-full py-3 rounded-xl border border-brand-tan text-brand-purple font-semibold text-sm transition duration-300 group-hover:bg-brand-tan group-hover:text-white hover:!bg-brand-purple hover:!border-brand-purple focus-visible:bg-brand-purple focus-visible:text-white">Learn More</button>
+          </article>
+        </div>
+        <p class="mt-8 max-w-3xl mx-auto text-center text-xs text-neutral-600 leading-relaxed">These figures are estimated gross revenue targets, not guaranteed earnings. Actual results depend on equipment, market conditions, freight availability, operating days, rates, and carrier preferences.</p>
+      </div>
+    </section>
+
+    <!-- EQUIPMENT DETAIL VIEWS -->
+    <section id="view-pricing-box-truck" class="app-view">
+      <div class="starry-banner text-white text-center px-5 sm:px-8 py-14 sm:py-20">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Box Truck Dispatching</h1>
+        <p class="mt-4 text-base sm:text-lg font-semibold text-brand-tan">Consistent Freight, Dedicated Routes &amp; Partial Loads</p>
+      </div>
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mx-auto space-y-7 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <button type="button" onclick="switchView('pricing')" class="px-5 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-800 hover:border-brand-tan font-semibold text-sm transition">Back to Pricing</button>
+          <div class="space-y-3"><p>Box truck owners need reliable freight opportunities and smart route planning to maintain consistent weekly revenue. We work with 16-foot, 20-foot, and 26-foot box trucks, depending on their specifications and capacity.</p><p>We don’t just look for individual loads. We focus on building consistent freight opportunities and dedicated routes that fit your preferred operating area.</p></div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <table class="w-full rounded-xl overflow-hidden bg-brand-offwhite text-left">
+                  <caption class="text-left text-base font-heading font-bold text-[#141414] mb-3">Estimated Weekly Gross Revenue</caption>
+                  <thead><tr class="text-xs text-neutral-600 border-b border-black/10"><th scope="col" class="px-4 py-2.5 font-semibold">Operating Type</th><th scope="col" class="px-4 py-2.5 font-semibold text-right">Estimated Gross</th></tr></thead>
+                  <tbody class="divide-y divide-black/5">
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Local</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$4,500+</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Regional</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$5,500–$6,500</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">OTR</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$7,500+</td></tr>
+                  </tbody>
+                </table>
+          </div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <h4 class="mb-4 text-xl font-bold text-[#141414]">How We Work</h4>
+              <ul class="space-y-2.5">
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Local Freight:</strong> Find consistent local opportunities to keep your truck moving throughout the week.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Regional Routes:</strong> Focus on dedicated regional lanes with reliable outbound and return freight.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">OTR Freight:</strong> Access longer-distance opportunities across multiple states.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Partial Loads:</strong> We can combine suitable partial shipments on long-distance routes to help maximize available truck space and revenue.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Backhauls:</strong> Search for return loads to reduce empty miles and improve overall trip profitability.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Rate Negotiation:</strong> Negotiate competitive rates based on mileage, freight requirements, and market conditions.</li>
+              </ul>
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="switchView('contact')" class="px-7 py-3 rounded-xl bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition">Get a Load</button>
+          </div>
+          <p class="mt-8 max-w-3xl mx-auto text-center text-xs text-neutral-600 leading-relaxed">These figures are estimated gross revenue targets, not guaranteed earnings. Actual results depend on equipment, market conditions, freight availability, operating days, rates, and carrier preferences.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pricing-dry-van" class="app-view">
+      <div class="starry-banner text-white text-center px-5 sm:px-8 py-14 sm:py-20">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Dry Van Dispatching</h1>
+        <p class="mt-4 text-base sm:text-lg font-semibold text-brand-tan">Consistent Loads &amp; Profitable Lane Planning</p>
+      </div>
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mx-auto space-y-7 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <button type="button" onclick="switchView('pricing')" class="px-5 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-800 hover:border-brand-tan font-semibold text-sm transition">Back to Pricing</button>
+          <div class="space-y-3"><p>Dry van carriers need a steady flow of general freight and efficient route planning. Our dispatchers search for suitable loads based on your preferred lanes, availability, and home-time requirements.</p><p>We focus on keeping your truck productive through consistent freight opportunities, dedicated routes, and backhauls.</p></div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <table class="w-full rounded-xl overflow-hidden bg-brand-offwhite text-left">
+                  <caption class="text-left text-base font-heading font-bold text-[#141414] mb-3">Estimated Weekly Gross Revenue</caption>
+                  <thead><tr class="text-xs text-neutral-600 border-b border-black/10"><th scope="col" class="px-4 py-2.5 font-semibold">Operating Type</th><th scope="col" class="px-4 py-2.5 font-semibold text-right">Estimated Gross</th></tr></thead>
+                  <tbody class="divide-y divide-black/5">
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Local</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$6,500</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Regional</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$9,500</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">OTR</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$13,500+</td></tr>
+                  </tbody>
+                </table>
+          </div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <h4 class="mb-4 text-xl font-bold text-[#141414]">How We Work</h4>
+              <ul class="space-y-2.5">
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Local Freight:</strong> Find shorter-distance opportunities within your preferred operating area.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Regional Routes:</strong> Build consistent regional routes with planned outbound and return freight.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">OTR Freight:</strong> Search nationwide opportunities for carriers interested in longer-distance operations.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Backhauls:</strong> Identify return loads to minimize unnecessary empty miles.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Rate Negotiation:</strong> Work with brokers to secure competitive rates based on market conditions.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Load Coordination:</strong> Handle broker communication, rate confirmations, pickup appointments, and delivery updates.</li>
+              </ul>
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="switchView('contact')" class="px-7 py-3 rounded-xl bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition">Get a Load</button>
+          </div>
+          <p class="mt-8 max-w-3xl mx-auto text-center text-xs text-neutral-600 leading-relaxed">These figures are estimated gross revenue targets, not guaranteed earnings. Actual results depend on equipment, market conditions, freight availability, operating days, rates, and carrier preferences.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pricing-reefer" class="app-view">
+      <div class="starry-banner text-white text-center px-5 sm:px-8 py-14 sm:py-20">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Reefer Dispatching</h1>
+        <p class="mt-4 text-base sm:text-lg font-semibold text-brand-tan">Temperature-Controlled Freight &amp; Reliable Routes</p>
+      </div>
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mx-auto space-y-7 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <button type="button" onclick="switchView('pricing')" class="px-5 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-800 hover:border-brand-tan font-semibold text-sm transition">Back to Pricing</button>
+          <div class="space-y-3"><p>Reefer operations require careful planning, temperature coordination, and attention to pickup and delivery schedules.</p><p>Our team searches for refrigerated freight that matches your equipment specifications, preferred lanes, and operating schedule.</p></div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <table class="w-full rounded-xl overflow-hidden bg-brand-offwhite text-left">
+                  <caption class="text-left text-base font-heading font-bold text-[#141414] mb-3">Estimated Weekly Gross Revenue</caption>
+                  <thead><tr class="text-xs text-neutral-600 border-b border-black/10"><th scope="col" class="px-4 py-2.5 font-semibold">Operating Type</th><th scope="col" class="px-4 py-2.5 font-semibold text-right">Estimated Gross</th></tr></thead>
+                  <tbody class="divide-y divide-black/5">
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Local</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$7,500</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Regional</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$10,500</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">OTR</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$14,500+</td></tr>
+                  </tbody>
+                </table>
+          </div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <h4 class="mb-4 text-xl font-bold text-[#141414]">How We Work</h4>
+              <ul class="space-y-2.5">
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Local Freight:</strong> Search for consistent refrigerated loads within your preferred market.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Regional Routes:</strong> Identify dedicated regional opportunities with suitable backhauls.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">OTR Freight:</strong> Access longer-distance refrigerated freight opportunities.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Temperature Requirements:</strong> Review commodity and temperature specifications before booking.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Appointment Coordination:</strong> Coordinate pickup and delivery appointments.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Backhauls:</strong> Look for return freight to help reduce empty miles and improve weekly productivity.</li>
+              </ul>
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="switchView('contact')" class="px-7 py-3 rounded-xl bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition">Get a Load</button>
+          </div>
+          <p class="mt-8 max-w-3xl mx-auto text-center text-xs text-neutral-600 leading-relaxed">These figures are estimated gross revenue targets, not guaranteed earnings. Actual results depend on equipment, market conditions, freight availability, operating days, rates, and carrier preferences.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pricing-open-deck" class="app-view">
+      <div class="starry-banner text-white text-center px-5 sm:px-8 py-14 sm:py-20">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Open Deck Dispatching</h1>
+        <p class="mt-4 text-base sm:text-lg font-semibold text-brand-tan">Specialized Freight &amp; Equipment-Based Load Planning</p>
+      </div>
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mx-auto space-y-7 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <button type="button" onclick="switchView('pricing')" class="px-5 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-800 hover:border-brand-tan font-semibold text-sm transition">Back to Pricing</button>
+          <div class="space-y-3"><p>Open deck operations require attention to freight dimensions, weight, securement requirements, and specialized equipment.</p><p>We help flatbed and other open deck carriers find freight that matches their trailer type, operating area, and available equipment.</p></div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <h4 class="mb-4 text-xl font-bold text-[#141414]">How We Work</h4>
+              <ul class="space-y-2.5">
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan">Search for flatbed, step deck, and other open deck freight.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan">Review load dimensions, weight, and securement requirements.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan">Confirm requirements for tarps, chains, straps, and other equipment.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan">Identify local, regional, and OTR opportunities.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan">Negotiate rates based on mileage and freight requirements.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan">Search for backhauls to improve route efficiency.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan">Coordinate broker communication and shipment details.</li>
+              </ul><p class="mt-5">Our focus is to find suitable freight that aligns with your equipment and operating preferences.</p>
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="switchView('contact')" class="px-7 py-3 rounded-xl bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition">Get a Load</button>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pricing-power-only" class="app-view">
+      <div class="starry-banner text-white text-center px-5 sm:px-8 py-14 sm:py-20">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Power Only Dispatching</h1>
+        <p class="mt-4 text-base sm:text-lg font-semibold text-brand-tan">Consistent Freight &amp; Dedicated Regional and OTR Routes</p>
+      </div>
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mx-auto space-y-7 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <button type="button" onclick="switchView('pricing')" class="px-5 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-800 hover:border-brand-tan font-semibold text-sm transition">Back to Pricing</button>
+          <div class="space-y-3"><p>Power-only carriers require freight opportunities that match their tractor specifications and trailer requirements.</p><p>Our dispatch team searches for power-only loads while considering trailer interchange requirements, preferred lanes, and operating schedules.</p></div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <table class="w-full rounded-xl overflow-hidden bg-brand-offwhite text-left">
+                  <caption class="text-left text-base font-heading font-bold text-[#141414] mb-3">Estimated Weekly Gross Revenue</caption>
+                  <thead><tr class="text-xs text-neutral-600 border-b border-black/10"><th scope="col" class="px-4 py-2.5 font-semibold">Operating Type</th><th scope="col" class="px-4 py-2.5 font-semibold text-right">Estimated Gross</th></tr></thead>
+                  <tbody class="divide-y divide-black/5">
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Regional</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$9,500</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">OTR</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$13,500</td></tr>
+                  </tbody>
+                </table>
+          </div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <h4 class="mb-4 text-xl font-bold text-[#141414]">How We Work</h4>
+              <ul class="space-y-2.5">
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Regional Freight:</strong> Find consistent regional opportunities with planned routes and backhauls.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">OTR Freight:</strong> Search nationwide power-only opportunities for longer-distance operations.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Trailer Requirements:</strong> Review trailer specifications and interchange requirements before booking.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Route Planning:</strong> Focus on efficient routes and suitable return freight.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Rate Negotiation:</strong> Negotiate competitive rates based on distance and load requirements.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Load Coordination:</strong> Manage broker communication, pickup instructions, and delivery details.</li>
+              </ul>
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="switchView('contact')" class="px-7 py-3 rounded-xl bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition">Get a Load</button>
+          </div>
+          <p class="mt-8 max-w-3xl mx-auto text-center text-xs text-neutral-600 leading-relaxed">These figures are estimated gross revenue targets, not guaranteed earnings. Actual results depend on equipment, market conditions, freight availability, operating days, rates, and carrier preferences.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-pricing-hotshot" class="app-view">
+      <div class="starry-banner text-white text-center px-5 sm:px-8 py-14 sm:py-20">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Hotshot Dispatching</h1>
+        <p class="mt-4 text-base sm:text-lg font-semibold text-brand-tan">Flexible Freight, Regional Routes &amp; OTR Opportunities</p>
+      </div>
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl mx-auto space-y-7 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <button type="button" onclick="switchView('pricing')" class="px-5 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-800 hover:border-brand-tan font-semibold text-sm transition">Back to Pricing</button>
+          <div class="space-y-3"><p>Hotshot carriers need flexible freight opportunities and efficient route planning to make every mile count.</p><p>We work with hotshot owner-operators based on trailer length, payload capacity, equipment specifications, and preferred operating areas.</p></div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <table class="w-full rounded-xl overflow-hidden bg-brand-offwhite text-left">
+                  <caption class="text-left text-base font-heading font-bold text-[#141414] mb-3">Estimated Weekly Gross Revenue</caption>
+                  <thead><tr class="text-xs text-neutral-600 border-b border-black/10"><th scope="col" class="px-4 py-2.5 font-semibold">Operating Type</th><th scope="col" class="px-4 py-2.5 font-semibold text-right">Estimated Gross</th></tr></thead>
+                  <tbody class="divide-y divide-black/5">
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Local</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$5,500</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">Regional</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$6,500</td></tr>
+                    <tr><th scope="row" class="px-4 py-2.5 font-medium text-neutral-700">OTR</th><td class="px-4 py-2.5 text-right font-heading font-bold text-[#141414] tabular-nums">$8,500</td></tr>
+                  </tbody>
+                </table>
+          </div>
+          <div class="bg-white rounded-2xl border border-black/5 shadow-soft p-6 sm:p-8">
+            <h4 class="mb-4 text-xl font-bold text-[#141414]">How We Work</h4>
+              <ul class="space-y-2.5">
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Local Freight:</strong> Search for shorter-distance opportunities within your preferred market.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Regional Routes:</strong> Find consistent regional freight with suitable outbound and return loads.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">OTR Freight:</strong> Access longer-distance opportunities across multiple states.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Equipment Matching:</strong> Review trailer dimensions, payload capacity, and load requirements.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Rate Negotiation:</strong> Negotiate rates while considering loaded miles and deadhead.</li>
+              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-tan"><strong class="font-semibold text-[#141414]">Backhauls:</strong> Search for return freight to keep your truck productive.</li>
+              </ul>
+          </div>
+          <div class="text-center">
+            <button type="button" onclick="switchView('contact')" class="px-7 py-3 rounded-xl bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition">Get a Load</button>
+          </div>
+          <p class="mt-8 max-w-3xl mx-auto text-center text-xs text-neutral-600 leading-relaxed">These figures are estimated gross revenue targets, not guaranteed earnings. Actual results depend on equipment, market conditions, freight availability, operating days, rates, and carrier preferences.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COVERAGE AREAS -->
+    <section id="view-states" class="app-view">
+      <div class="starry-banner text-white px-5 sm:px-8 py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="col-span-2 self-center pb-4 lg:pb-0 lg:pr-6">
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">Truck Dispatch Services Across Key Freight States</h1>
+            <p class="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed">We help carriers and owner-operators find freight on busy shipping lanes, with routes planned around your equipment and preferred operating area.</p>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 min-h-[10rem] transition hover:border-brand-tan">
+            <img src="https://flagcdn.com/w320/us-oh.png" alt="Flag of Ohio" loading="lazy" class="h-16 sm:h-20 w-28 sm:w-32 object-contain" />
+            <span class="font-heading font-semibold">Ohio</span>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 min-h-[10rem] transition hover:border-brand-tan">
+            <img src="https://flagcdn.com/w320/us-in.png" alt="Flag of Indiana" loading="lazy" class="h-16 sm:h-20 w-28 sm:w-32 object-contain" />
+            <span class="font-heading font-semibold">Indiana</span>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 min-h-[10rem] transition hover:border-brand-tan">
+            <img src="https://flagcdn.com/w320/us-tx.png" alt="Flag of Texas" loading="lazy" class="h-16 sm:h-20 w-28 sm:w-32 object-contain" />
+            <span class="font-heading font-semibold">Texas</span>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 min-h-[10rem] transition hover:border-brand-tan">
+            <img src="https://flagcdn.com/w320/us-fl.png" alt="Flag of Florida" loading="lazy" class="h-16 sm:h-20 w-28 sm:w-32 object-contain" />
+            <span class="font-heading font-semibold">Florida</span>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 min-h-[10rem] transition hover:border-brand-tan">
+            <img src="https://flagcdn.com/w320/us-ny.png" alt="Flag of New York" loading="lazy" class="h-16 sm:h-20 w-28 sm:w-32 object-contain" />
+            <span class="font-heading font-semibold">New York</span>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 min-h-[10rem] transition hover:border-brand-tan">
+            <img src="https://flagcdn.com/w320/us-ca.png" alt="Flag of California" loading="lazy" class="h-16 sm:h-20 w-28 sm:w-32 object-contain" />
+            <span class="font-heading font-semibold">California</span>
+          </div>
+          <div class="flex flex-col items-center justify-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 min-h-[10rem] transition hover:border-brand-tan">
+            <img src="https://flagcdn.com/w320/us-ky.png" alt="Flag of Kentucky" loading="lazy" class="h-16 sm:h-20 w-28 sm:w-32 object-contain" />
+            <span class="font-heading font-semibold">Kentucky</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-center rounded-xl bg-brand-tan text-brand-dark p-5">
+            <h2 class="text-base sm:text-lg font-bold">Selected States Coverage</h2>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed">Explore dispatch support in key freight states.</p>
+            <button type="button" onclick="switchView('states-all')" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-purple hover:bg-brand-dark text-white text-sm font-semibold transition">View All States</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-states-all" class="app-view">
+      <div class="starry-banner text-white text-center px-5 py-14">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">All States We Serve</h1>
+        <p class="mt-3 text-brand-tan font-semibold">50 states, plus Washington, D.C. and Puerto Rico</p>
+      </div>
+      <div class="bg-brand-offwhite px-5 sm:px-8 py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto">
+          <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-al.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Alabama</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ak.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Alaska</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-az.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Arizona</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ar.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Arkansas</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ca.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>California</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-co.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Colorado</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ct.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Connecticut</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-de.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Delaware</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-fl.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Florida</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ga.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Georgia</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-hi.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Hawaii</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-id.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Idaho</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-il.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Illinois</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-in.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Indiana</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ia.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Iowa</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ks.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Kansas</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ky.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Kentucky</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-la.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Louisiana</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-me.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Maine</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-md.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Maryland</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ma.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Massachusetts</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-mi.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Michigan</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-mn.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Minnesota</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ms.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Mississippi</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-mo.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Missouri</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-mt.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Montana</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ne.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Nebraska</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-nv.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Nevada</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-nh.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>New Hampshire</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-nj.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>New Jersey</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-nm.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>New Mexico</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ny.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>New York</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-nc.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>North Carolina</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-nd.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>North Dakota</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-oh.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Ohio</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ok.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Oklahoma</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-or.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Oregon</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-pa.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Pennsylvania</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ri.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Rhode Island</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-sc.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>South Carolina</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-sd.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>South Dakota</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-tn.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Tennessee</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-tx.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Texas</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-ut.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Utah</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-vt.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Vermont</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-va.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Virginia</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-wa.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Washington</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-wv.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>West Virginia</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-wi.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Wisconsin</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/us-wy.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Wyoming</span></li>
+          </ul>
+          <h2 class="mt-8 mb-3 font-bold text-[#141414]">District and territory</h2>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_District_of_Columbia.svg?width=80" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Washington, D.C.</span></li>
+          <li class="flex items-center gap-3 min-w-0 bg-white rounded-xl border border-black/5 px-3 py-3 text-sm font-medium text-neutral-800"><img src="https://flagcdn.com/w80/pr.png" alt="" loading="lazy" class="w-9 h-6 shrink-0 object-contain" /><span>Puerto Rico</span></li>
+          </ul>
+          <div class="mt-9 text-center"><button type="button" onclick="switchView('states')" class="px-7 py-3 rounded-xl bg-brand-purple hover:bg-brand-dark text-white font-semibold text-sm transition">Back to Coverage Areas</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT US VIEW -->
+    <section id="view-about" class="app-view">
+      <div class="bg-white py-20 sm:py-28">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+          <h1 class="text-4xl sm:text-5xl font-bold text-[#141414] tracking-tight mb-8">About us</h1>
+          <p class="text-neutral-700 text-base sm:text-lg leading-relaxed">
+            we are committed to delivering top-tier freight dispatching services to carriers and owner-operators across the United States. Our team understands the complexities of the trucking industry and strives to simplify logistics, so our partners can focus on what they do best driving.
+          </p>
+          <button
+            type="button"
+            onclick="switchView('contact')"
+            class="mt-8 px-7 py-3 rounded-lg bg-brand-purple hover:bg-brand-dark text-white font-semibold text-sm shadow-sm transition"
+          >
+            Discover more
+          </button>
+        </div>
+      </div>
+
+      <div class="relative bg-[#1b1b1d] text-white py-20 sm:py-24 overflow-hidden">
+        <div class="absolute right-[-80px] top-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-gradient-to-br from-neutral-500/40 via-neutral-800/40 to-black blur-sm pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="max-w-xl">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-8">Why Choose Us?</h2>
+            <ul class="space-y-4 text-neutral-200 text-sm sm:text-base">
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-tan shrink-0"></span>
+                <span>Top-Paying Loads from Trusted Brokers</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-tan shrink-0"></span>
+                <span>Customized Load Planning Based on Your Preferences</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-tan shrink-0"></span>
+                <span>Fast &amp; Accurate Paperwork Handling</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-tan shrink-0"></span>
+                <span>Focused on Long-Term Carrier Relationships</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden shadow-soft aspect-[4/3] bg-neutral-100">
+              <img
+                src="https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=1200&q=80"
+                alt="Port cranes and cargo terminal"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/900x675/282136/ffffff?text=Carrier+Dispatch+Solutions'"
+              />
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#141414] mb-4">
+              Dispatch Solutions for Carriers
+            </h2>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+              Our services include 24/7 dispatch support, expert rate negotiation, broker credit checks, dedicated lane setup, and complete paperwork handling. We act as your back-office so you can focus on driving.
+            </p>
+            <button
+              type="button"
+              onclick="switchView('services')"
+              class="mt-7 px-6 py-3 rounded-lg bg-brand-purple hover:bg-brand-dark text-white font-semibold text-sm transition"
+            >
+              Discover more
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="faq-band vision-bg text-white px-5 sm:px-8 py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="lg:order-2">
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Frequently Asked Questions</h2>
+              <p class="mt-4 text-neutral-300 leading-relaxed">Straight answers for carriers and owner-operators considering dispatch support.</p>
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Team working together" loading="lazy" class="hidden sm:block mt-7 w-full h-60 object-cover rounded-xl" />
+            </div>
+            <div class="space-y-3 lg:order-1">
+            <div class="faq-item rounded-xl bg-white/5 overflow-hidden">
+              <h3><button type="button" onclick="toggleFaq(this)" aria-expanded="true" aria-controls="faq-0" class="faq-q w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-semibold transition">What is truck dispatching?<span class="faq-sign text-xl leading-none" aria-hidden="true"></span></button></h3>
+              <div id="faq-0" class="faq-a"><div><p class="px-5 py-4 text-sm text-neutral-300 leading-relaxed">Truck dispatching is the day-to-day support that keeps a carrier moving: finding loads, negotiating rates, communicating with brokers and shippers, coordinating pickups and deliveries, and handling paperwork such as rate confirmations, invoices and BOLs.</p></div></div>
+            </div>
+            <div class="faq-item rounded-xl bg-white/5 overflow-hidden">
+              <h3><button type="button" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-1" class="faq-q w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-semibold transition">How do dispatch services improve earnings?<span class="faq-sign text-xl leading-none" aria-hidden="true"></span></button></h3>
+              <div id="faq-1" class="faq-a"><div><p class="px-5 py-4 text-sm text-neutral-300 leading-relaxed">A dispatcher negotiates rates, plans routes and searches for backhauls to reduce empty miles. It also saves you time on calls and paperwork. Results depend on equipment, market conditions and freight availability, so earnings are not guaranteed.</p></div></div>
+            </div>
+            <div class="faq-item rounded-xl bg-white/5 overflow-hidden">
+              <h3><button type="button" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-2" class="faq-q w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-semibold transition">Do I have to accept every load presented?<span class="faq-sign text-xl leading-none" aria-hidden="true"></span></button></h3>
+              <div id="faq-2" class="faq-a"><div><p class="px-5 py-4 text-sm text-neutral-300 leading-relaxed">Tell us your preferred lanes, rates and home time so we can search for loads that fit. Ask our team how load approval works and confirm it in your dispatch agreement before you start.</p></div></div>
+            </div>
+            <div class="faq-item rounded-xl bg-white/5 overflow-hidden">
+              <h3><button type="button" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-3" class="faq-q w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-semibold transition">How fast do payments come through?<span class="faq-sign text-xl leading-none" aria-hidden="true"></span></button></h3>
+              <div id="faq-3" class="faq-a"><div><p class="px-5 py-4 text-sm text-neutral-300 leading-relaxed">Freight is paid by the broker or shipper, so timing depends on their payment terms, when the delivery paperwork is submitted and whether you use a factoring company.</p></div></div>
+            </div>
+            <div class="faq-item rounded-xl bg-white/5 overflow-hidden">
+              <h3><button type="button" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-4" class="faq-q w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-semibold transition">Is there a contract or upfront fee?<span class="faq-sign text-xl leading-none" aria-hidden="true"></span></button></h3>
+              <div id="faq-4" class="faq-a"><div><p class="px-5 py-4 text-sm text-neutral-300 leading-relaxed">Contact our team for the current dispatch fee, contract terms and any upfront costs, and review them in writing before you sign.</p></div></div>
+            </div>
+            <div class="faq-item rounded-xl bg-white/5 overflow-hidden">
+              <h3><button type="button" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-5" class="faq-q w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-semibold transition">How quickly can I get started?<span class="faq-sign text-xl leading-none" aria-hidden="true"></span></button></h3>
+              <div id="faq-5" class="faq-a"><div><p class="px-5 py-4 text-sm text-neutral-300 leading-relaxed">Send us your equipment type, trailer size, MC authority age, preferred operating area and availability. Your start date depends on how soon your details are reviewed and your documents are complete.</p></div></div>
+            </div>
+            </div>
+          </div>
+          <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-4 relative z-10 bg-brand-tan text-brand-dark rounded-xl p-7 sm:p-8 lg:-mr-4">
+              <h2 class="text-3xl font-bold tracking-tight">Still Have Questions?</h2>
+              <p class="mt-3 text-sm leading-relaxed">Our team is here to help. Get in touch to discuss your operation.</p>
+              <button type="button" onclick="openExpertModal()" class="mt-6 px-5 py-2.5 rounded-lg bg-brand-purple hover:bg-brand-dark text-white text-sm font-semibold transition">Talk to an Expert</button>
+            </div>
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 text-center sm:text-left divide-y sm:divide-y-0 sm:divide-x divide-white/10 bg-white/5 rounded-xl lg:pl-8 px-4">
+            <div class="py-6 sm:py-8 sm:px-6"><p class="font-heading text-3xl font-extrabold">300+</p><p class="mt-1 font-semibold">Active Trucks</p><p class="mt-1 text-sm text-neutral-400">Trucks we dispatch</p></div>
+            <div class="py-6 sm:py-8 sm:px-6"><p class="font-heading text-3xl font-extrabold">60+</p><p class="mt-1 font-semibold">Team Members</p><p class="mt-1 text-sm text-neutral-400">Experienced dispatchers</p></div>
+            <div class="py-6 sm:py-8 sm:px-6"><p class="font-heading text-3xl font-extrabold">150+</p><p class="mt-1 font-semibold">MC Clients</p><p class="mt-1 text-sm text-neutral-400">Actively working with us</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Get a Load VIEW -->
+    <section id="view-contact" class="app-view">
+      <div class="relative h-52 sm:h-60 flex items-center bg-brand-dark overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80"
+          alt="Get a Load banner"
+          class="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
+        <div class="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8">
+          <h1 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Get a Load</h1>
+        </div>
+      </div>
+
+      <div class="bg-white py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-8">
+            <p class="text-neutral-600 text-sm sm:text-base mb-8">
+              Reach out to us about anything related to our company or services. We'll do our best to get back to you as soon as possible.
+            </p>
+
+            <form id="contactForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Name *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your full name"
+                    class="w-full px-4 py-3 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan/60 focus:border-brand-tan"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Phone Number</label>
+                  <input
+                    type="tel"
+                    placeholder="+1"
+                    class="w-full px-4 py-3 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan/60 focus:border-brand-tan"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Email *</label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@company.com"
+                    class="w-full px-4 py-3 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan/60 focus:border-brand-tan"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Company</label>
+                  <input
+                    type="text"
+                    placeholder="Carrier / Fleet name"
+                    class="w-full px-4 py-3 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan/60 focus:border-brand-tan"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Subject *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="How can we help?"
+                  class="w-full px-4 py-3 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan/60 focus:border-brand-tan"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Question *</label>
+                <textarea
+                  rows="5"
+                  required
+                  placeholder="Write your message here..."
+                  class="w-full px-4 py-3 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan/60 focus:border-brand-tan"
+                ></textarea>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <button
+                  type="submit"
+                  class="px-8 py-3 rounded-lg bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition"
+                >
+                  Submit
+                </button>
+              </div>
+
+              <div
+                id="contactSuccess"
+                class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium"
+              >
+                Thank you! Your inquiry has been received. Our dispatch team will contact you shortly.
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-4">
+            <div class="bg-brand-offwhite rounded-2xl p-7 border border-[#e6e0d8]">
+              <h2 class="text-xl font-bold text-[#141414] mb-5">Maverick Dispatch</h2>
+              <ul class="space-y-4 text-sm text-neutral-700">
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-brand-tan shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>112 E Pecan St, San Antonio, TX 78205</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-brand-tan shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <a href="tel:+12106607870" class="hover:underline break-all">(210) 660-7870</a>
+                </li>
+                <li class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-brand-tan shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <a href="mailto:info@maverick-dispatch.com" class="hover:underline break-all">info@maverick-dispatch.com</a>
+                </li>
+              </ul>
+              <div class="mt-6">
+                <iframe
+                  title="Map showing Maverick Dispatch at 112 E Pecan St, San Antonio, TX 78205"
+                  src="https://www.google.com/maps?q=112+E+Pecan+St,+San+Antonio,+TX+78205&z=16&output=embed"
+                  class="block w-full h-64 sm:h-80 rounded-xl border border-black/10"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=112+E+Pecan+St%2C+San+Antonio%2C+TX+78205" target="_blank" rel="noopener" class="inline-block mt-3 text-sm font-semibold underline hover:text-brand-tan transition">Open in Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SIGN IN (LOGIN) VIEW -->
+    <section id="view-login" class="app-view">
+      <div class="bg-white py-20 sm:py-28 px-5">
+        <div class="max-w-md mx-auto bg-white rounded-2xl shadow-soft border border-neutral-100 p-8 sm:p-10">
+          <h1 class="text-2xl font-bold text-center text-[#141414] mb-6">Log in</h1>
+
+          <form id="loginForm" class="space-y-5">
+            <div>
+              <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Email</label>
+              <input
+                type="email"
+                required
+                placeholder="Enter your email"
+                class="w-full px-4 py-3 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan/60 focus:border-brand-tan"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-semibold text-neutral-700">Password</label>
+                <button type="button" class="text-xs text-brand-tan hover:underline font-medium">Reset Password</button>
+              </div>
+              <input
+                type="password"
+                required
+                placeholder="Enter your password"
+                class="w-full px-4 py-3 rounded-lg border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan/60 focus:border-brand-tan"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 rounded-lg bg-brand-tan hover:bg-brand-tanHover text-white font-semibold text-sm shadow-sm transition"
+            >
+              Log in
+            </button>
+
+            <div
+              id="loginFeedback"
+              class="hidden p-3 rounded-lg bg-brand-offwhite border border-[#e6e0d8] text-neutral-700 text-xs text-center"
+            >
+              Signed in (demo UI preview — connect your authentication backend for live sessions).
+            </div>
+          </form>
+
+          <p class="mt-6 text-center text-xs text-neutral-500">
+            Don't have an account?
+            <button type="button" onclick="switchView('contact')" class="text-brand-tan font-semibold hover:underline">
+              Get a Load
+            </button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== GLOBAL FOOTER ==================== -->
+  <footer class="bg-brand-charcoal text-neutral-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
+      <!-- Left: Logo + About us -->
+      <div class="md:col-span-7">
+        <div class="inline-flex items-center bg-white rounded-xl px-4 py-2.5 mb-5 shadow-sm">
+  <img
+    src="bria-rmbg3-cutout.png"
+    alt="Maverick Dispatch logo"
+    class="h-14 sm:h-16 w-auto object-contain"
+  />
+</div>
+        <h3 class="text-white font-bold text-lg mb-3">About us</h3>
+        <p class="text-sm text-neutral-400 leading-relaxed max-w-2xl">
+
+At Maverick Dispatch, we're more than just a dispatching service — we're a dedicated partner in your trucking business's success. We specialize in providing reliable, efficient, and transparent freight dispatch solutions to owner-operators and carriers across the United States.
+
+Our experienced team focuses on finding quality loads, negotiating competitive rates, managing dispatch operations, and providing dependable support throughout every step of the journey. We understand the challenges of the trucking industry, which is why we're committed to keeping your trucks loaded, your operations organized, and your business moving forward.
+
+At Maverick Dispatch, your success is our priority. We handle the logistics so you can focus on driving, growing, and earning more.
+        </p>
+      </div>
+
+      <!-- Right: Contact options -->
+      <div class="md:col-span-5">
+        <h3 class="text-white font-bold text-lg mb-4">Get a Load with the options below</h3>
+        <ul class="space-y-3 text-sm text-neutral-400">
+          <li>
+            <button type="button" onclick="switchView('contact')" class="flex items-center gap-3 hover:text-white transition">
+              <svg class="w-4 h-4 text-brand-tan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              Get a Load
+            </button>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-brand-tan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            info@maverick-dispatch.com
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-brand-tan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            (210) 660-7870
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-brand-dark border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+        <span>Copyright &copy; Maverick Dispatch</span>
+        <button type="button" onclick="openSearchModal()" class="hover:text-neutral-300 transition">Cookie Policy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SEARCH MODAL ==================== -->
+  <div
+    id="searchModal"
+    class="modal-backdrop fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm items-center justify-center p-4"
+    onclick="handleBackdropClick(event)"
+  >
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-heading font-bold text-lg text-[#141414]">Search Maverick Dispatch</h3>
+        <button
+          type="button"
+          onclick="closeSearchModal()"
+          class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-600"
+          aria-label="Close search"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="flex gap-2">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search services, dispatch, about, contact..."
+          oninput="filterSearchResults(this.value)"
+          class="flex-1 px-4 py-3 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-tan"
+        />
+      </div>
+      <div id="searchResults" class="mt-4 space-y-2 max-h-60 overflow-y-auto text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+    <div id="expertModal" class="modal-backdrop fixed inset-0 z-[60] bg-black/60 items-center justify-center p-4" onclick="if (event.target === this) closeExpertModal()">
+    <div role="dialog" aria-modal="true" aria-labelledby="expertTitle" class="w-full max-w-sm max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-soft p-6 sm:p-7">
+      <h2 id="expertTitle" class="text-xl font-bold text-brand-purple">Talk to an Expert</h2>
+      <ul class="mt-4 space-y-3">
+        <li><a href="tel:+12106607870" class="block rounded-xl bg-brand-offwhite hover:bg-[#ece7e1] px-4 py-3 transition"><span class="block text-xs text-neutral-500">Phone</span><span class="font-semibold text-[#141414] break-all">(210) 660-7870</span></a></li>
+        <li><a href="https://wa.me/12106607870" target="_blank" rel="noopener" class="block rounded-xl bg-brand-offwhite hover:bg-[#ece7e1] px-4 py-3 transition"><span class="block text-xs text-neutral-500">WhatsApp</span><span class="font-semibold text-[#141414] break-all">(210) 660-7870</span></a></li>
+        <li><a href="mailto:info@maverick-dispatch.com" class="block rounded-xl bg-brand-offwhite hover:bg-[#ece7e1] px-4 py-3 transition"><span class="block text-xs text-neutral-500">Email</span><span class="font-semibold text-[#141414] break-all">info@maverick-dispatch.com</span></a></li>
+      </ul>
+      <button type="button" id="expertClose" onclick="closeExpertModal()" class="mt-5 w-full py-3 rounded-xl bg-brand-purple hover:bg-brand-dark text-white text-sm font-semibold transition">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function switchView(viewName) {
+      document.querySelectorAll('.app-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      const target = document.getElementById('view-' + viewName);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.view === viewName.split('-')[0]);
+      });
+
+      // Show the Equipment Revenue nav button on the Home page only
+      document.getElementById('navRevenueBtn').classList.toggle('xl:inline-flex', viewName === 'home');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    let currentSlide = 0;
+    const totalSlides = 2;
+
+    function updateTestimonial() {
+      document.querySelectorAll('.testimonial-slide').forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+      document.querySelectorAll('.t-dot').forEach((dot, idx) => {
+        dot.classList.toggle('bg-brand-charcoal', idx === currentSlide);
+        dot.classList.toggle('bg-neutral-300', idx !== currentSlide);
+      });
+    }
+
+    function nextTestimonial() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateTestimonial();
+    }
+
+    function prevTestimonial() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateTestimonial();
+    }
+
+    function goToTestimonial(index) {
+      currentSlide = index;
+      updateTestimonial();
+    }
+
+    const searchItems = [
+      { title: 'Home — Powering Your Freight Forward', desc: 'Overview, Hello Truckers, Vision & Mission.', view: 'home' },
+      { title: 'Our Services — 24/7 Dispatching', desc: 'Load planning, route planning, tracking and dispatcher support.', view: 'services' },
+      { title: 'Pricing', desc: 'Box Truck, Dry Van, Reefer, Open Deck, Power Only, Hotshot.', view: 'pricing' },
+      { title: 'Coverage Areas', desc: 'Key freight states and all states we serve.', view: 'states' },
+      { title: 'About Us — Dispatch Solutions for Carriers', desc: 'Why choose Maverick Dispatch.', view: 'about' },
+      { title: 'Get a Load — San Antonio, TX', desc: 'Send us a message or reach our team.', view: 'contact' },
+      { title: 'Sign In — Carrier Portal Login', desc: 'Access your dispatch account.', view: 'login' }
+    ];
+
+    function openSearchModal() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.add('open');
+      filterSearchResults('');
+      setTimeout(() => document.getElementById('searchInput').focus(), 100);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'searchModal') {
+        closeSearchModal();
+      }
+    }
+
+    function filterSearchResults(query) {
+      const container = document.getElementById('searchResults');
+      const q = query.trim().toLowerCase();
+      const matches = searchItems.filter(item =>
+        item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        container.innerHTML = '<p class="text-neutral-500 py-3 text-center">No matching pages found.</p>';
+        return;
+      }
+
+      container.innerHTML = matches.map(item => `
+        <button
+          type="button"
+          onclick="switchView('${item.view}'); closeSearchModal();"
+          class="w-full text-left p-3 rounded-xl hover:bg-brand-offwhite transition flex flex-col"
+        >
+          <span class="font-semibold text-[#141414]">${item.title}</span>
+          <span class="text-xs text-neutral-500">${item.desc}</span>
+        </button>
+      `).join('');
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      this.reset();
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('loginFeedback').classList.remove('hidden');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSearchModal();
+    });
+  
+    function toggleFaq(button) {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('.faq-q').forEach(q => q.setAttribute('aria-expanded', 'false'));
+      button.setAttribute('aria-expanded', String(open));
+    }
+
+    let expertOpener = null;
+    function openExpertModal() {
+      expertOpener = document.activeElement;
+      document.getElementById('expertModal').classList.add('open');
+      document.getElementById('expertClose').focus();
+    }
+    function closeExpertModal() {
+      const modal = document.getElementById('expertModal');
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      if (expertOpener) expertOpener.focus();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeExpertModal(); });
+  
+    function syncThemeButton() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('themeToggle').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.classList.add('theme-anim');
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('md-theme', root.dataset.theme); } catch (e) {}
+      syncThemeButton();
+      setTimeout(() => root.classList.remove('theme-anim'), 400);
+    }
+    syncThemeButton();
+  </script>
+</body>
+</html>
